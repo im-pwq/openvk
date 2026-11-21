@@ -2,6 +2,10 @@
 
 {block title}{_edit_note}{/block}
 
+{block headIncludes}
+    {css "css/notes-editor.css"}
+{/block}
+
 {block header}
     {var $author = $note->getOwner()}
     <a href="{$author->getURL()}">{$author->getCanonicalName()}</a>
@@ -12,38 +16,31 @@
 {/block}
 
 {block content}
-    <form id="noteFactory" method="POST">
-        <input type="text" name="name" placeholder="{_name_note}" style="width:603px;" value="{$note->getName()}" />
+    <form id="noteFactory" method="POST" data-notes-form data-notes-note-id="{$note->getVirtualId()}">
+        <input type="text" name="name" class="notes-editor-title" placeholder="{_name_note}" value="{$note->getName()}" data-notes-title />
         <br/><br/>
-        <textarea name="md" style="display:none;"></textarea>
-        <div id="editor" style="width:600px;height:300px;border:1px solid grey"></div>
+
+        <div class="notes-editor" data-notes-editor data-view="write"
+             data-notes-user="{$thisUser->getId()}"
+             data-i18n-draft="{_notes_editor_draft_found}"
+             data-i18n-restore="{_notes_editor_draft_restore}"
+             data-i18n-discard="{_notes_editor_draft_discard}"
+             data-i18n-preview-error="{_notes_editor_preview_error}"
+             data-i18n-ph-text="{_notes_editor_ph_text}"
+             data-i18n-ph-url="{_notes_editor_ph_url}">
+            {include "_notesToolbar.latte"}
+
+            <textarea name="md" class="notes-editor-input" data-notes-input placeholder="{_notes_editor_placeholder}">{$note->getSource()}</textarea>
+
+            <div class="notes-editor-preview" data-notes-preview hidden>
+                <article id="userContent" data-notes-preview-content></article>
+            </div>
+        </div>
 
         <p><i>{_something_is_supported_from_markdown|noescape}</i></p>
-        
+
         <input type="hidden" name="hash" value="{$csrfToken}" />
-        <button class="button">{_save}</button>
-        &nbsp;
-        <a href="/note{$note->getOwner()->getId()}_{$note->getVirtualId()}" class="button">{_cancel}</a>
     </form>
-    
-    {script "js/node_modules/monaco-editor/min/vs/loader.js"}
-    {script "js/node_modules/requirejs/bin/r.js"}
-    <script>
-        require.config({
-            paths: {
-                'vs': '/assets/packages/static/openvk/js/node_modules/monaco-editor/min/vs' 
-            }
-        });
-        require(['vs/editor/editor.main'], function() {
-            window._editor = monaco.editor.create(document.getElementById('editor'), {
-                value: {$note->getSource()},
-                lineNumbers: "off",
-                language: "markdown"
-            });
-        });
-        
-        document.querySelector("#noteFactory").addEventListener("submit", function() {
-            document.querySelector("textarea").value = window._editor.getValue();
-        });
-    </script>
+
+    {script "js/notes-editor.js"}
 {/block}

@@ -672,6 +672,37 @@
 "notes_closed" = "Вы не можете прикрепить заметку к записи, так как ваши заметки видны только вам.<br><br> Вы можете поменять это в <a href=\"/settings?act=privacy\">настройках</a>.";
 "do_not_attach_note" = "Не прикреплять заметку";
 "something_is_supported_from_markdown" = "<a href='/kb/notes'>Некоторые конструкции Markdown поддерживаются</a>.";
+
+/* Notes: самописный Markdown-редактор */
+"notes_editor_toolbar" = "Панель Markdown-редактора";
+"notes_editor_bold" = "Жирный";
+"notes_editor_italic" = "Курсив";
+"notes_editor_strike" = "Зачёркнутый";
+"notes_editor_code" = "Код в строке";
+"notes_editor_link" = "Ссылка";
+"notes_editor_image" = "Изображение";
+"notes_editor_table" = "Таблица";
+"notes_editor_code_block" = "Блок кода";
+"notes_editor_hr" = "Горизонтальная линия";
+"notes_editor_heading" = "Заголовок";
+"notes_editor_quote" = "Цитата";
+"notes_editor_bullet_list" = "Маркированный список";
+"notes_editor_numbered_list" = "Нумерованный список";
+"notes_editor_task_list" = "Список задач";
+"notes_editor_write" = "Источник";
+"notes_editor_preview_mode" = "Предпросмотр";
+"notes_editor_words" = "слов";
+"notes_editor_chars" = "симв.";
+"notes_editor_lines" = "строк";
+"notes_editor_reading_min" = "мин чтения";
+"notes_editor_draft_found" = "Найден несохранённый черновик. Восстановить?";
+"notes_editor_restore" = "Восстановить";
+"notes_editor_discard" = "Отбросить";
+"notes_editor_preview_error" = "Не удалось показать предпросмотр";
+"notes_editor_ph_text" = "текст";
+"notes_editor_ph_url" = "https://example.com";
+"notes_editor_placeholder" = "Напишите заметку в Markdown…";
+"notes_editor_default_title" = "Новая заметка";
 "something" = "Кое-что";
 "supports_xhtml" = "из (X)HTML поддерживается.";
 

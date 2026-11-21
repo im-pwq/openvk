@@ -1,0 +1,200 @@
+/* Самописный Markdown-редактор заметок: только «хром» редактора.
+   Стили самого контента заметки живут в usernotes.css и не дублируются здесь. */
+
+.notes-editor {
+    border: 1px solid #c3cfdb;
+    background: #fff;
+    max-width: 100%;
+}
+
+.notes-editor * {
+    box-sizing: border-box;
+}
+
+.notes-editor-title {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.notes-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    background: #eee;
+    border-bottom: 1px solid #c3cfdb;
+}
+
+.notes-editor-toolbar-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    flex: 1 1 100%;
+}
+
+.notes-editor-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding-right: 6px;
+    margin-right: 4px;
+    border-right: 1px solid #c3cfdb;
+}
+
+.notes-editor-group:last-child {
+    border-right: 0;
+    padding-right: 0;
+    margin-right: 0;
+}
+
+.notes-editor-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: #555;
+    font: bold 12px/1 Arial, sans-serif;
+    cursor: pointer;
+    user-select: none;
+}
+
+.notes-editor-btn:hover,
+.notes-editor-btn:focus-visible {
+    border-color: #595959;
+    background: #fff;
+    outline: none;
+}
+
+.notes-editor-btn[aria-pressed="true"] {
+    border-color: #555;
+    background: #555;
+    color: #fff;
+}
+
+.notes-editor-input {
+    display: block;
+    width: 100%;
+    /* Тянется почти до низа экрана, оставляя место под ссылку на документацию. */
+    min-height: max(300px, calc(100vh - 280px));
+    margin: 0;
+    padding: 8px 10px;
+    border: 0;
+    background: #fff;
+    color: #222;
+    font: 13px/1.5;
+    tab-size: 2;
+    resize: vertical;
+    outline: none;
+}
+
+.notes-editor-preview {
+    padding: 8px 10px;
+    border-top: 1px solid #d5dde5;
+    background: #fff;
+    max-height: 360px;
+    overflow: auto;
+}
+
+.notes-editor-preview[hidden] {
+    display: none;
+}
+
+/* Превью использует те же классы, что и обычная заметка (usernotes.css). */
+.notes-editor-preview #userContent {
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+.notes-editor-preview #userContent img {
+    max-width: 100%;
+    height: auto;
+}
+
+.notes-editor-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 100%;
+    color: #777;
+    font: 11px/1.4 Arial, sans-serif;
+    white-space: nowrap;
+}
+
+/* Save прижат к правому краю статуса, ближе к краю экрана. */
+.notes-editor-status > .button {
+    margin-left: auto;
+}
+
+.notes-editor-draft {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: #fffbe6;
+    border-bottom: 1px solid #e6d9a6;
+    color: #5c4f22;
+    font: 12px/1.4 Arial, sans-serif;
+}
+
+.notes-editor-draft[hidden] {
+    display: none;
+}
+
+.notes-editor-draft button {
+    padding: 2px 8px;
+    border: 1px solid #c9b979;
+    border-radius: 2px;
+    background: #fff;
+    color: #5c4f22;
+    font: 11px/1.4 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.notes-editor-draft button:hover {
+    background: #fdf3c9;
+}
+
+/* Режимы отображения */
+
+.notes-editor[data-view="write"] .notes-editor-preview {
+    display: none;
+}
+
+.notes-editor[data-view="preview"] .notes-editor-input {
+    display: none;
+}
+
+.notes-editor[data-view="preview"] .notes-editor-preview {
+    max-height: none;
+    min-height: 300px;
+}
+
+/* На узком экране кнопки scrolling-полосой, а не в несколько рядов. */
+
+@media screen and (max-width: 770px) {
+    .notes-editor-toolbar-buttons {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        padding-bottom: 4px;
+    }
+
+    .notes-editor-group {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+    }
+}

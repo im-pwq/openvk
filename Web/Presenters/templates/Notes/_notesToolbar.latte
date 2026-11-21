@@ -1,0 +1,44 @@
+<div class="notes-editor-toolbar" role="toolbar" aria-label="{_notes_editor_toolbar}">
+    <div class="notes-editor-toolbar-buttons">
+        <div class="notes-editor-group notes-editor-view-group">
+            <button type="button" class="notes-editor-btn" data-notes-view-toggle title="{_notes_editor_preview_mode}" aria-label="{_notes_editor_preview_mode}" aria-pressed="false">&#128065;</button>
+        </div>
+
+        <div class="notes-editor-group">
+            <button type="button" class="notes-editor-btn" data-notes-action="bold" title="{_notes_editor_bold}" aria-label="{_notes_editor_bold}"><b>B</b></button>
+            <button type="button" class="notes-editor-btn" data-notes-action="italic" title="{_notes_editor_italic}" aria-label="{_notes_editor_italic}"><i>I</i></button>
+            <button type="button" class="notes-editor-btn" data-notes-action="strike" title="{_notes_editor_strike}" aria-label="{_notes_editor_strike}"><s>S</s></button>
+            <button type="button" class="notes-editor-btn" data-notes-action="code" title="{_notes_editor_code}" aria-label="{_notes_editor_code}">&lt;/&gt;</button>
+        </div>
+
+        <div class="notes-editor-group">
+            <button type="button" class="notes-editor-btn" data-notes-action="link" title="{_notes_editor_link}" aria-label="{_notes_editor_link}">&#128279;</button>
+            <button type="button" class="notes-editor-btn" data-notes-action="image" title="{_notes_editor_image}" aria-label="{_notes_editor_image}">&#128247;</button>
+            <button type="button" class="notes-editor-btn" data-notes-action="table" title="{_notes_editor_table}" aria-label="{_notes_editor_table}">&#9636;</button>
+            <button type="button" class="notes-editor-btn" data-notes-action="codeblock" title="{_notes_editor_code_block}" aria-label="{_notes_editor_code_block}">{ }</button>
+            <button type="button" class="notes-editor-btn" data-notes-action="hr" title="{_notes_editor_hr}" aria-label="{_notes_editor_hr}">&#8212;</button>
+        </div>
+
+        <div class="notes-editor-group">
+            <button type="button" class="notes-editor-btn" data-notes-action="h2" title="{_notes_editor_heading}" aria-label="{_notes_editor_heading}">H2</button>
+            <button type="button" class="notes-editor-btn" data-notes-action="quote" title="{_notes_editor_quote}" aria-label="{_notes_editor_quote}">&#8220;&#8221;</button>
+            <button type="button" class="notes-editor-btn" data-notes-action="ul" title="{_notes_editor_bullet_list}" aria-label="{_notes_editor_bullet_list}">&bull; &#8212;</button>
+            <button type="button" class="notes-editor-btn" data-notes-action="ol" title="{_notes_editor_numbered_list}" aria-label="{_notes_editor_numbered_list}">1. &#8212;</button>
+            <button type="button" class="notes-editor-btn" data-notes-action="task" title="{_notes_editor_task_list}" aria-label="{_notes_editor_task_list}">&#9744; &#8212;</button>
+        </div>
+    </div>
+
+    <div class="notes-editor-status" aria-live="polite">
+        <span><b data-status="words">0</b> {_notes_editor_words}</span>
+        <span><b data-status="chars">0</b> {_notes_editor_chars}</span>
+        <span><b data-status="lines">0</b> {_notes_editor_lines}</span>
+        <span><b data-status="reading">0</b> {_notes_editor_reading_min}</span>
+        <button type="submit" class="button">{_save}</button>
+    </div>
+</div>
+
+<div class="notes-editor-draft" data-notes-draft hidden>
+    <span data-notes-draft-message></span>
+    <button type="button" data-notes-draft-restore></button>
+    <button type="button" data-notes-draft-discard></button>
+</div>

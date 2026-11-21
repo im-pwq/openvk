@@ -687,6 +687,37 @@
 "notes_closed" = "You can't attach a note to the post because only you can see them.<br> You can change this in <a href=\"/settings?act=privacy\">settings</a>.";
 "do_not_attach_note" = "Do not attach a note";
 "something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
+
+/* Notes: self-written Markdown editor */
+"notes_editor_toolbar" = "Markdown editor toolbar";
+"notes_editor_bold" = "Bold";
+"notes_editor_italic" = "Italic";
+"notes_editor_strike" = "Strikethrough";
+"notes_editor_code" = "Inline code";
+"notes_editor_link" = "Link";
+"notes_editor_image" = "Image";
+"notes_editor_table" = "Table";
+"notes_editor_code_block" = "Code block";
+"notes_editor_hr" = "Horizontal rule";
+"notes_editor_heading" = "Heading";
+"notes_editor_quote" = "Quote";
+"notes_editor_bullet_list" = "Bullet list";
+"notes_editor_numbered_list" = "Numbered list";
+"notes_editor_task_list" = "Task list";
+"notes_editor_write" = "Source";
+"notes_editor_preview_mode" = "Preview";
+"notes_editor_words" = "words";
+"notes_editor_chars" = "chars";
+"notes_editor_lines" = "lines";
+"notes_editor_reading_min" = "min read";
+"notes_editor_draft_found" = "Unsaved draft found. Restore it?";
+"notes_editor_restore" = "Restore";
+"notes_editor_discard" = "Discard";
+"notes_editor_preview_error" = "Preview unavailable";
+"notes_editor_ph_text" = "text";
+"notes_editor_ph_url" = "https://example.com";
+"notes_editor_placeholder" = "Write your note in Markdown…";
+"notes_editor_default_title" = "New note";
 "something" = "Something";
 "supports_xhtml" = "from (X)HTML supported.";
 

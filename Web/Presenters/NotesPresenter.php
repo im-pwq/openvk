@@ -60,24 +60,52 @@ final class NotesPresenter extends OpenVKPresenter
     public function renderPreView(): void
     {
         $this->assertUserLoggedIn();
-        $this->willExecuteWriteAction();
 
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
             header("HTTP/1.1 400 Bad Request");
             exit;
         }
 
-        if (empty($this->postParam("md")) || empty($this->postParam("title"))) {
+        // postParam проверяет CSRF — для превью она обязательна в обоих режимах.
+        $isJson = $this->postParam("format") === "json";
+
+        if (!$isJson) {
+            // Полноэкранный предпросмотр остаётся записывающим действием.
+            // Живое превью состояние не меняет и не должно съедать лимит записи.
+            $this->willExecuteWriteAction();
+        }
+
+        $source = $this->postParam("md");
+        $title  = $this->postParam("title");
+
+        if (empty($source) || (!$isJson && empty($title))) {
+            if ($isJson) {
+                $this->jsonPreview("");
+                exit;
+            }
             header("HTTP/1.1 400 Bad Request");
             exit(tr("note_preview_empty_err"));
         }
 
         $note = new Note();
-        $note->setSource($this->postParam("md"));
+        $note->setSource($source);
+        $html = $note->getText();
+
+        if ($isJson) {
+            $this->jsonPreview($html);
+            exit;
+        }
 
         $this->flash("info", tr("note_preview_warn"), tr("note_preview_warn_details"));
-        $this->template->title = $this->postParam("title");
-        $this->template->md    = $note->getText();
+        $this->template->title = $title;
+        $this->template->md    = $html;
+    }
+
+    private function jsonPreview(string $html): void
+    {
+        header("Content-Type: application/json; charset=utf-8");
+        header("X-Content-Type-Options: nosniff");
+        echo json_encode(["html" => $html], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
     }
 
     public function renderCreate(): void
@@ -92,14 +120,15 @@ final class NotesPresenter extends OpenVKPresenter
         }
 
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            if (empty($this->postParam("name"))) {
-                $this->flashFail("err", tr("error"), tr("error_segmentation"));
+            $name = $this->postParam("name");
+            if (empty($name)) {
+                $name = tr("notes_editor_default_title");
             }
 
             $note = new Note();
             $note->setOwner($this->user->id);
             $note->setCreated(time());
-            $note->setName($this->postParam("name"));
+            $note->setName($name);
             $note->setSource($this->postParam("md"));
             $note->setIs_markdown(true);
             $note->setEdited(time());
