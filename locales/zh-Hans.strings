@@ -493,7 +493,7 @@
 "select_or_create_new" = "选择现有笔记或<a href='/notes/create'>创建新笔记</a>";
 "notes_closed" = "您无法将笔记附加到帖子，因为只有您自己可以看到它们。<br>您可以在<a href=\"/settings?act=privacy\">设置</a>中更改此设置。";
 "do_not_attach_note" = "不附加笔记";
-"something_is_supported_from_xhtml" = "支持来自 (X)HTML 的<a href='/kb/notes'>某些</a>内容。";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>支持部分 Markdown 语法</a>.";
 "something" = "某些内容";
 "supports_xhtml" = "支持来自 (X)HTML 的内容。";
 "aw_legacy_ui" = "旧版界面";

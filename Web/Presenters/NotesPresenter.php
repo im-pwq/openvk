@@ -67,17 +67,17 @@ final class NotesPresenter extends OpenVKPresenter
             exit;
         }
 
-        if (empty($this->postParam("html")) || empty($this->postParam("title"))) {
+        if (empty($this->postParam("md")) || empty($this->postParam("title"))) {
             header("HTTP/1.1 400 Bad Request");
             exit(tr("note_preview_empty_err"));
         }
 
         $note = new Note();
-        $note->setSource($this->postParam("html"));
+        $note->setSource($this->postParam("md"));
 
         $this->flash("info", tr("note_preview_warn"), tr("note_preview_warn_details"));
         $this->template->title = $this->postParam("title");
-        $this->template->html  = $note->getText();
+        $this->template->md    = $note->getText();
     }
 
     public function renderCreate(): void
@@ -100,7 +100,8 @@ final class NotesPresenter extends OpenVKPresenter
             $note->setOwner($this->user->id);
             $note->setCreated(time());
             $note->setName($this->postParam("name"));
-            $note->setSource($this->postParam("html"));
+            $note->setSource($this->postParam("md"));
+            $note->setIs_markdown(true);
             $note->setEdited(time());
             $note->save();
 
@@ -129,7 +130,8 @@ final class NotesPresenter extends OpenVKPresenter
             }
 
             $note->setName($this->postParam("name"));
-            $note->setSource($this->postParam("html"));
+            $note->setSource($this->postParam("md"));
+            $note->setIs_markdown(true);
             $note->setCached_Content(null);
             $note->setEdited(time());
             $note->save();
@@ -155,7 +157,7 @@ final class NotesPresenter extends OpenVKPresenter
             $this->flashFail("err", tr("error_access_denied_short"), tr("error_access_denied"));
         }
 
-        $name = $note->getName();
+        $name = $note->getPlainName();
         $note->delete();
         $this->flash("succ", tr("note_is_deleted"), tr("note_x_is_now_deleted", $name));
         $this->redirect("/notes" . $this->user->id);

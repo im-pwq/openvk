@@ -360,7 +360,7 @@
                     <ul class="notes_titles" n:foreach="$notes as $note">
 						<li class="written">
 							<a href="/note{$note->getPrettyId()}">
-								{$note->getName()}
+								{$note->getPlainName()}
 							</a>
 							<small>
 								{$note->getPublicationTime()}

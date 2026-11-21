@@ -791,6 +791,31 @@ const postViewerTemplate = `
     </div>
 </div>
 `
+const noteViewerTemplate = `
+<div class="ovk-photo-view-dimmer ovk-note-viewer-dimmer ovk-white-modal">
+    <div class="ovk-photo-view-overlay ovk-photo-view-overlay-right">
+        <div class="ovk-photo-close-icon"></div>
+    </div>
+    <div class="ovk-photo-view ovk-note-viewer">
+        <div class="photo_com_title">
+            <text id="note_viewer_title">${tr("note")}</text>
+            <div>
+                <a id="noteViewerOpen" style="display:none;">${tr("show_more")}</a>
+                <a id="ovk-photo-close">${tr("close")}</a>
+            </div>
+        </div>
+        <div class="photo_viewer_wrapper photo_viewer_wrapper_scrollable miniplayer-body">
+            <div id="noteViewerContent"><img src="${_loader_link}"></div>
+        </div>
+        <div class="ovk-post-details miniplayer-body">
+            <div id="noteViewerActions">
+                <img src="${_loader_link}">
+            </div>
+            <div id="noteViewerComments" class="ovk-modal-details"></div>
+        </div>
+    </div>
+</div>
+`
 const msgboxModernTemplate = (title, body) => {
     return u(`
     <div class="ovk-modern-msg ovk-msg-all">

@@ -519,7 +519,7 @@
 "select_or_create_new" = "Selecciona una nota existente o <a href='/notes/create'>crea una nueva</a>";
 "notes_closed" = "No puedes adjuntar una nota a la publicación porque solo tú puedes verla.<br>Puedes cambiar esta opción en la <a href=\"/settings?act=privacy\">configuración</a>.";
 "do_not_attach_note" = "No adjuntar ninguna nota";
-"something_is_supported_from_xhtml" = "Se admite <a href='/kb/notes'>(X)HTML</a>.";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "something" = "Algo";
 "supports_xhtml" = "compatible con (X)HTML.";
 "aw_legacy_ui" = "Interfaz clásica";

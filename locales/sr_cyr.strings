@@ -826,7 +826,7 @@
 "select_or_create_new" = "Изаберите постојећу белешку или <a href='/notes/create'>креирајте нову</a>.";
 "notes_closed" = "Не можете приложити белешку уз објаву јер су ваше белешке видљиве само вама.<br> Ово можете променити у <a href=\"/settings?act=privacy\">подешавањима</a>.";
 "do_not_attach_note" = "Не прилаживај белешку";
-"something_is_supported_from_xhtml" = "<a href='/kb/notes'>Нешто</a> од (X)HTML-а је подржано.";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "something" = "Нешто";
 "supports_xhtml" = "од (X)HTML-а је подржано.";
 "aw_legacy_ui" = "Стари интерфејс";

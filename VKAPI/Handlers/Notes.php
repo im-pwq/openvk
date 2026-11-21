@@ -28,6 +28,7 @@ final class Notes extends VKAPIRequestHandler
         $note->setCreated(time());
         $note->setName($title);
         $note->setSource($text);
+        $note->setIs_markdown(true);
         $note->setEdited(time());
 
         $note->save();
@@ -135,7 +136,10 @@ final class Notes extends VKAPIRequestHandler
         }
 
         !empty($title) ? $note->setName($title) : null;
-        !empty($text) ? $note->setSource($text) : null;
+        if (!empty($text)) {
+            $note->setSource($text);
+            $note->setIs_markdown(true);
+        }
 
         if ($comment_privacy != -1) {
             $note->setCommentPrivacy($comment_privacy == 0);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace openvk\Web\Models\Entities;
 
+use Parsedown;
 use HTMLPurifier_Config;
 use HTMLPurifier;
 use HTMLPurifier_Filter;
@@ -42,6 +43,38 @@ class Note extends Postable
     protected $tableName = "notes";
     public $shortName  = "note";
 
+    public function isMarkdown(): bool
+    {
+        try {
+            return (bool) ($this->getRecord()?->is_markdown ?? true);
+        } catch (\Nette\MemberAccessException $e) {
+            return true;
+        }
+    }
+
+    public function setIs_markdown(bool $value = true): void
+    {
+        $this->stateChanges("is_markdown", (int) $value);
+    }
+
+    private function resolveSource(?string $content = null): string
+    {
+        $source = $content;
+        if (!$source) {
+            if (is_null($this->getRecord())) {
+                if (isset($this->changes["source"])) {
+                    $source = $this->changes["source"];
+                } else {
+                    throw new \LogicException("Can't render note without content set.");
+                }
+            } else {
+                $source = $this->getRecord()->source;
+            }
+        }
+
+        return $source;
+    }
+
     protected function renderHTML(?string $content = null): string
     {
         $config = HTMLPurifier_Config::createDefault();
@@ -56,6 +89,8 @@ class Note extends Postable
         $config->set("HTML.TidyLevel", "heavy");
         $config->set("HTML.AllowedElements", [
             "div",
+            "h1",
+            "h2",
             "h3",
             "h4",
             "h5",
@@ -63,6 +98,8 @@ class Note extends Postable
             "p",
             "i",
             "b",
+            "strong",
+            "em",
             "a",
             "del",
             "ins",
@@ -84,11 +121,17 @@ class Note extends Postable
             "blockquote",
             "cite",
             "span",
+            "code",
+            "pre",
         ]);
         $config->set("HTML.AllowedAttributes", [
             "table.summary",
+            "table.style",
+            "tr.style",
             "td.abbr",
+            "td.style",
             "th.abbr",
+            "th.style",
             "a.href",
             "img.src",
             "img.alt",
@@ -105,32 +148,36 @@ class Note extends Postable
             "max-height",
             "max-width",
             "font-weight",
+            "text-align",
         ]);
         $config->set("Attr.AllowedClasses", [
             "underline",
         ]);
         $config->set('Filter.Custom', [new SecurityFilter()]);
 
-        $source = $content;
-        if (!$source) {
-            if (is_null($this->getRecord())) {
-                if (isset($this->changes["source"])) {
-                    $source = $this->changes["source"];
-                } else {
-                    throw new \LogicException("Can't render note without content set.");
-                }
-            } else {
-                $source = $this->getRecord()->source;
-            }
-        }
-
         $purifier = new HTMLPurifier($config);
-        return $purifier->purify($source);
+        return $purifier->purify($this->resolveSource($content));
+    }
+
+    protected function renderMarkdown(?string $content = null): string
+    {
+        $parser = new Parsedown();
+        return $this->renderHTML($parser->text($this->resolveSource($content)));
     }
 
     public function getName(): string
     {
         return $this->getRecord()->name;
+    }
+
+    public function getPlainName(int $length = 40): string
+    {
+        $name = $this->getName();
+        // strip markdown formatting that should not appear in titles
+        $name = preg_replace('/^[ \t]{0,3}#{1,6}[ \t]+/', '', $name);
+        $name = preg_replace('/!?\[([^\]]*)\]\([^)]*\)/', '$1', $name);
+        $name = preg_replace('/[\*_~`]+/', '', $name);
+        return ovk_proc_strtr(strip_tags($name), $length);
     }
 
     public function getPageURL(): string
@@ -140,23 +187,24 @@ class Note extends Postable
 
     public function getPreview(int $length = 25): string
     {
-        return ovk_proc_strtr(strip_tags($this->getRecord()->source), $length);
+        $html = $this->isMarkdown() ? $this->renderMarkdown() : $this->renderHTML();
+        return ovk_proc_strtr(strip_tags($html), $length);
     }
 
     public function getText(): string
     {
         if (is_null($this->getRecord())) {
-            return $this->renderHTML();
+            return $this->isMarkdown() ? $this->renderMarkdown() : $this->renderHTML();
         }
 
         $cached = $this->getRecord()->cached_content;
         if (!$cached) {
-            $cached = $this->renderHTML();
+            $cached = $this->isMarkdown() ? $this->renderMarkdown() : $this->renderHTML();
             $this->setCached_Content($cached);
             $this->save();
         }
 
-        return $this->renderHTML($cached);
+        return $cached;
     }
 
     public function getSource(): string

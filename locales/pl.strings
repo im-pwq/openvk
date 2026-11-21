@@ -1593,7 +1593,7 @@
 "uploading_photos_from_computer" = "";
 "s_by_audios_playlists" = "";
 "profile_deactivate_reason_header" = "";
-"something_is_supported_from_xhtml" = "";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "timezone-720" = "";
 "logs_change_type" = "";
 "mobile_user_info_show_details" = "";

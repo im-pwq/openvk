@@ -15,10 +15,10 @@
     <form id="noteFactory" method="POST">
         <input type="text" name="name" placeholder="{_name_note}" style="width:603px;" value="{$note->getName()}" />
         <br/><br/>
-        <textarea name="html" style="display:none;"></textarea>
+        <textarea name="md" style="display:none;"></textarea>
         <div id="editor" style="width:600px;height:300px;border:1px solid grey"></div>
-        
-        <p><i>{_something_is_supported_from_xhtml|noescape}</i></p>
+
+        <p><i>{_something_is_supported_from_markdown|noescape}</i></p>
         
         <input type="hidden" name="hash" value="{$csrfToken}" />
         <button class="button">{_save}</button>
@@ -38,7 +38,7 @@
             window._editor = monaco.editor.create(document.getElementById('editor'), {
                 value: {$note->getSource()},
                 lineNumbers: "off",
-                language: "html"
+                language: "markdown"
             });
         });
         

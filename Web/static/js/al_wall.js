@@ -1927,6 +1927,86 @@ class LikersWindow {
     }
 }
 
+async function showNotePreview(note_id) {
+    const noteUrl = "/note" + note_id;
+    const modal = new CMessageBox({
+        title: "",
+        close_on_buttons: false,
+        custom_template: u(noteViewerTemplate)
+    });
+
+    const node = modal.getNode();
+    const actionsNode = node.find("#noteViewerActions").nodes[0];
+    const commentsNode = node.find("#noteViewerComments");
+
+    node.find("#ovk-photo-close, .ovk-photo-view-overlay").on("click", () => modal.close());
+    node.find("#noteViewerOpen").attr("href", noteUrl).attr("style", "display: inline");
+
+    const loadNotePage = async url => {
+        try {
+            const response = await fetch(url, {
+                headers: { "X-OpenVK-Ajax-Query": "1" }
+            });
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const document_ = new DOMParser().parseFromString(await response.text(), "text/html");
+            const content = document_.querySelector("#userContent");
+            if (!content) {
+                throw new Error("Note content not found");
+            }
+
+            const footer = document_.querySelector("#note_page_actions");
+            const likeHtml = footer?.querySelector(".like_wrap")?.outerHTML ?? "";
+            const labelSource = footer?.querySelector(".comments_count > div > div:last-child");
+            let commentsLabel = "";
+            if (labelSource) {
+                const label = labelSource.cloneNode(true);
+                label.querySelectorAll("a").forEach(link => link.remove());
+                commentsLabel = label.textContent
+                    .replace(/\s*\|\s*/g, " ")
+                    .replace(/\s+/g, " ")
+                    .trim();
+            }
+
+            actionsNode.innerHTML = likeHtml;
+            if (commentsLabel) {
+                const label = document.createElement("span");
+                label.className = "note_viewer_comments_count";
+                label.textContent = commentsLabel;
+                actionsNode.appendChild(label);
+            }
+
+            const comments = document_.querySelector("#note_page_comments");
+            commentsNode.html(comments ? comments.innerHTML : "");
+            node.find("#noteViewerContent").html(content.outerHTML);
+            node.find("#noteViewerOpen").attr("href", url);
+        } catch (error) {
+            node.find("#noteViewerContent").html(
+                `<div class="note_viewer_error"><a href="${noteUrl}">${tr("show_more")}</a></div>`
+            );
+            actionsNode.innerHTML = "";
+            commentsNode.html("");
+        }
+    };
+
+    // comment form and paginator handlers in al_wall.js expect a viewer on the message box
+    modal._viewer = {
+        _removeCacheForCurrentEntry() {},
+        _updDetailsUrlForCurrentEntry(href) {
+            const url = new URL(href || "", location.origin + noteUrl);
+            loadNotePage(noteUrl + url.search);
+        },
+        loadNextDetailsPage(event) {
+            const url = new URL(event.target.getAttribute("href") || "", location.origin + noteUrl);
+            loadNotePage(noteUrl + url.search);
+        }
+    };
+
+    await loadNotePage(noteUrl);
+}
+
 async function showArticle(note_id) {
     window.router.route("/note" + note_id);
     return;
@@ -4511,8 +4591,8 @@ async function ajax_posting(e, target) {
 
     let scroll_el = u(upper_target).find(".scroll_container");
     if (scroll_el.length == 0 && append_type != "comment_microblog") {
-        if (target.closest(".item_comments, .media-page-wrapper-comments") != null) {
-            u(target).closest(".item_comments, .media-page-wrapper-comments").first().insertAdjacentHTML("beforeend", `<div class="scroll_container"></div>`);
+        if (e.target.closest(".item_comments, .media-page-wrapper-comments") != null) {
+            e.target.closest(".item_comments, .media-page-wrapper-comments").insertAdjacentHTML("beforeend", `<div class="scroll_container"></div>`);
         } else {
             u(target).after(`<div class="scroll_container"></div>`);
         }

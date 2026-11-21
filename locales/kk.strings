@@ -563,7 +563,7 @@
 "select_or_create_new" = "Бар жолжазларыңыздан таңдаңыз немесе <a href='/notes/create'>жаңасын жазыңыз</a>";
 "notes_closed" = "Жолжазбаларды тек өзіңіз көре аласыз, сондықтан оларды жазбаға тіркей алмайсыз.<br> Мұны <a href=\"/settings?act=privacy\">баптап</a> өзгерте аласыз.";
 "do_not_attach_note" = "Жолжазбаны тіркемеу";
-"something_is_supported_from_xhtml" = "(X)HTML-дің <a href='/kb/notes'>кейбір</a> тұстары қолдалады.";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "something" = "(X)HTML-дің кейбір тұстары";
 "supports_xhtml" = "қолдалады.";
 /* Notes: Article Viewer */

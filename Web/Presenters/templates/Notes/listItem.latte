@@ -8,7 +8,7 @@
         <div class="note_header">
             <div class="note_title">
                 <div class="note_title">
-                    <a href="/note{$note->getPrettyId()}">{$note->getName()}</a>
+                    <a href="/note{$note->getPrettyId()}">{$note->getPlainName()}</a>
                 </div>
             </div>
             <div class="byline">
@@ -16,8 +16,8 @@
                 <span n:if="$note->getEditTime() > $note->getPublicationTime()">({_edited} {$note->getEditTime()})</span>
             </div>
         </div>
-        <div style="margin-left: 6px;">
-            {$note->getText(750)|noescape}
+        <div class="note_content">
+            {$note->getText()|noescape}
         </div>
         <div class="note_footer" style="margin: 10px 0 0;">
             <div class="comments_count">

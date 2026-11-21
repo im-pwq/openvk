@@ -1147,7 +1147,7 @@
 "select_or_create_new" = "Pilih catatan yang sudah ada atau <a href='/notes/create'>buat catatan baru</a>";
 "notes_closed" = "Anda tidak dapat melampirkan catatan ke kiriman karena hanya Anda yang dapat melihatnya.<br> Anda dapat mengubahnya di <a href=\"/settings?act=privacy\">pengaturan</a>.";
 "do_not_attach_note" = "Jangan lampirkan catatan";
-"something_is_supported_from_xhtml" = "<a href='/kb/notes'>Sesuatu</a> dari (X)HTML didukung.";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "something" = "Sesuatu";
 "supports_xhtml" = "dari (X)HTML didukung.";
 "aw_legacy_ui" = "Antarmuka lama";

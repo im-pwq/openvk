@@ -588,7 +588,7 @@ class Post extends Postable
             } elseif ($child instanceof Poll) {
                 $description_html .= "<br />" . tr('poll') . ": " . escape_html($child->getTitle());
             } elseif ($child instanceof Note) {
-                $description_html .= "<br />" . tr('note') . ": " . escape_html($child->getName());
+                $description_html .= "<br />" . tr('note') . ": " . escape_html($child->getPlainName());
             }
         }
 

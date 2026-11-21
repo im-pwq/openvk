@@ -526,7 +526,7 @@
 "select_or_create_new" = "Valige olemasolev märge või <a href='/notes/create'>looge uus</a>";
 "notes_closed" = "Te ei saa postitusele märkust lisada, sest ainult teie näed seda.<br> Seda saad muuta <a href=\"/settings?act=privacy\">seadetes</a>.";
 "do_not_attach_note" = "Ära lisa märkust";
-"something_is_supported_from_xhtml" = "<a href='/kb/notes'>Midagi</a> (X)HTML-ist toetatud.";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "something" = "Midagi";
 "supports_xhtml" = "(X)HTML-ist toetatud.";
 "aw_legacy_ui" = "Vana liides";

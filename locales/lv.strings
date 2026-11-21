@@ -462,7 +462,7 @@
 "select_or_create_new" = "Izvēlies esošo piezīmi vai <a href='/notes/create'>izveido jaunu</a>";
 "notes_closed" = "Jūs nevarat pielikt šo piezīmi rakstam, jo to varat redzēt tikai Jūs pats.<br>To var mainīt Jūsu <a href=\"/settings?act=privacy\">privātuma iestatījumos</a>.";
 "do_not_attach_note" = "Nepielikt piezīmi";
-"something_is_supported_from_xhtml" = "Tiek atbalstītas <a href='/kb/notes'>dažas lietas</a> no (X)HTML.";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "something" = "Dažas lietas";
 "supports_xhtml" = "no (X)HTML tiek atbalstītas.";
 "aw_legacy_ui" = "Vecais izskats";

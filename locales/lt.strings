@@ -495,7 +495,7 @@
 "select_or_create_new" = "Pasirinkite esamą užrašą arba <a href='/notes/create'>sukurkite naują</a>";
 "notes_closed" = "Negalite pridėti užrašą prie įrašo, nes tik jūs galite jas matyti.<br> Tai galite pakeisti <a href=\"/settings?act=privacy\">nustatymuose</a>.";
 "do_not_attach_note" = "Nepridėkite užrašo";
-"something_is_supported_from_xhtml" = "Palaikomas <a href='/kb/notes'>kažkas</a> iš (X)HTML.";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "something" = "Kažkas";
 "supports_xhtml" = "palaikomas iš (X)HTML.";
 "aw_legacy_ui" = "Senoji sąsaja";

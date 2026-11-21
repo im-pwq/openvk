@@ -269,8 +269,8 @@ INSERT INTO videos (id, owner, virtual_id, created, edited, hash, link, deleted,
 (1, 2, 1, @ts_base - 5 * @ts_day, NULL, '00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000', NULL, 0, 'My first video', 'Welcome Video', 120, 720, 1280);
 
 -- Note for Alice
-INSERT INTO notes (id, owner, virtual_id, created, edited, name, source, cached_content, deleted) VALUES
-(1, 2, 1, @ts_base - 3 * @ts_day, NULL, 'My First Note', 'This is the content of my first note on OpenVK. Writing notes is fun!', NULL, 0);
+INSERT INTO notes (id, owner, virtual_id, created, edited, name, source, cached_content, is_markdown, deleted) VALUES
+(1, 2, 1, @ts_base - 3 * @ts_day, NULL, 'My First Note', 'This is the content of my first note on OpenVK. Writing notes is fun!', NULL, 1, 0);
 
 -- Topics in Test Group (group id = 1), owned by Bob (profile id = 3)
 INSERT INTO topics (id, `group`, owner, virtual_id, created, edited, title, closed, pinned, anonymous, flags, deleted) VALUES

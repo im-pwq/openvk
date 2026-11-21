@@ -563,7 +563,7 @@
 "select_or_create_new" = "Bar joljazlarıńızdan tańdańız nemese <a href='/notes/create'>jańasın jazıńız</a>";
 "notes_closed" = "Joljazbalardı tek özińiz köre alasız, sondıqtan olardı jazbağa tirkey almaysız.<br> Munı <a href=\"/settings?act=privacy\">baptap</a> özgerte alasız.";
 "do_not_attach_note" = "Joljazbanı tirkemew";
-"something_is_supported_from_xhtml" = "(X)HTML-diń <a href='/kb/notes'>keybir</a> tustarı qoldaladı.";
+"something_is_supported_from_markdown" = "<a href='/kb/notes'>Some Markdown features are supported</a>.";
 "something" = "(X)HTML-diń keybir tustarı";
 "supports_xhtml" = "qoldaladı.";
 /* Notes: Article Viewer */
