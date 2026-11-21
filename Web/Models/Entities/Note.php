@@ -185,10 +185,33 @@ class Note extends Postable
         return "/note" . $this->getPrettyId();
     }
 
-    public function getPreview(int $length = 25): string
+    public function getPreview(int $length = 200): string
     {
-        $html = $this->isMarkdown() ? $this->renderMarkdown() : $this->renderHTML();
-        return ovk_proc_strtr(strip_tags($html), $length);
+        // Preview must stay cheap: list pages call this for every note, so we never
+        // render the whole Markdown body here (that used to blow up on large notes).
+        $source = $this->resolveSource();
+        $text   = $this->isMarkdown() ? $source : strip_tags($source);
+        $text   = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, "UTF-8");
+        $text   = str_replace(["\r\n", "\r"], "\n", $text);
+
+        if ($this->isMarkdown()) {
+            $replacements = [
+                "/```[\\s\\S]*?```/u"        => " ",
+                "/`([^`]*)`/u"                => "$1",
+                "/!\\[([^\\]]*)\\]\\([^)]*\\)/u" => "$1",
+                "/\\[([^\\]]*)\\]\\([^)]*\\)/u"   => "$1",
+                "/^\\h{0,3}#{1,6}\\h+/mu"      => "",
+                "/^\\h{0,3}>\\h?/mu"           => "",
+                "/^\\h{0,3}(?:[-*+]|\\d+\\.)\\h+/mu" => "",
+                "/^\\h{0,3}(?:-{3,}|\\*{3,}|_{3,})\\h*$/mu" => "",
+                "/[_*~`|]/u"                   => " ",
+            ];
+            $text = preg_replace(array_keys($replacements), array_values($replacements), $text) ?? $text;
+        }
+
+        $text = preg_replace("/\\s+/u", " ", $text) ?? $text;
+
+        return ovk_truncate_words(trim($text), $length);
     }
 
     public function getText(): string

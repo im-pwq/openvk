@@ -52,6 +52,13 @@
     border-radius: 3px;
 }
 
+/* Lists show a short text preview instead of the full note body */
+.note_body .note_content_preview {
+    color: #555;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
 /* Markdown-элементы: code/pre */
 #userContent pre {
     background-color: #f6f8fa;

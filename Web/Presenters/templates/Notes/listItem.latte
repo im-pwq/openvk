@@ -16,8 +16,8 @@
                 <span n:if="$note->getEditTime() > $note->getPublicationTime()">({_edited} {$note->getEditTime()})</span>
             </div>
         </div>
-        <div class="note_content">
-            {$note->getText()|noescape}
+        <div class="note_content note_content_preview">
+            {$note->getPreview(240)}
         </div>
         <div class="note_footer" style="margin: 10px 0 0;">
             <div class="comments_count">
