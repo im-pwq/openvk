@@ -25,14 +25,17 @@
     {var $author = $note->getOwner()}
     <article id="userContent" style="margin: 10px 10px 0;">
         <div class="note_header">
-            <div class="note_title">
+            <a class="note_header_avatar" href="{$author->getURL()}">
+                <img src="{$author->getAvatarUrl('miniscule')}" alt="">
+            </a>
+            <div class="note_header_content">
                 <div class="note_title">
                     <a>{$note->getPlainName()}</a>
                 </div>
-            </div>
-            <div class="byline">
-                <span><a href="{$author->getURL()}">{$author->getCanonicalName()}</a></span> {$note->getPublicationTime()}
-                <span n:if="$note->getEditTime() > $note->getPublicationTime()">({_edited} {$note->getEditTime()})</span>
+                <div class="byline">
+                    <span><a href="{$author->getURL()}">{$author->getCanonicalName()}</a></span> {$note->getPublicationTime()}
+                    <span n:if="$note->getEditTime() > $note->getPublicationTime()">({_edited} {$note->getEditTime()})</span>
+                </div>
             </div>
         </div>
         <div class="note_content">

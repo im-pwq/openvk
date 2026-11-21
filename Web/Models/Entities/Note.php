@@ -82,7 +82,8 @@ class Note extends Postable
         $config->set("Attr.DefaultInvalidImageAlt", "Unknown image");
         $config->set("AutoFormat.AutoParagraph", true);
         $config->set("AutoFormat.Linkify", true);
-        $config->set("URI.Base", "//$_SERVER[SERVER_NAME]/");
+        $host = $_SERVER["HTTP_HOST"] ?? $_SERVER["SERVER_NAME"] ?? "localhost";
+        $config->set("URI.Base", ovk_scheme(true) . $host . "/");
         $config->set("URI.Munge", "/away.php?xinf=%n.%m:%r&css=%p&to=%s");
         $config->set("URI.MakeAbsolute", true);
         $config->set("HTML.Doctype", "XHTML 1.1");

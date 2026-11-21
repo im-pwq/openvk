@@ -5,11 +5,9 @@
         </a>
     </div>
     <article class="note_body" id="userContent" style="width: {$width ?? 540}px; display: inline-block; margin-bottom: 35px;">
-        <div class="note_header">
+        <div class="note_header_preview">
             <div class="note_title">
-                <div class="note_title">
-                    <a href="/note{$note->getPrettyId()}">{$note->getPlainName()}</a>
-                </div>
+                <a href="/note{$note->getPrettyId()}">{$note->getPlainName()}</a>
             </div>
             <div class="byline">
                 <span><a href="{$owner->getURL()}">{$owner->getCanonicalName()}</a></span> {$note->getPublicationTime()}

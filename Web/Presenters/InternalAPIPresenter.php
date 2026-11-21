@@ -197,9 +197,20 @@ final class InternalAPIPresenter extends OpenVKPresenter
         }
 
         $url_parsed = parse_url($url);
-        $host = $url_parsed['host'];
+        $host = strtolower($url_parsed['host'] ?? "");
 
-        if (in_array($host, $allowed_hosts)) {
+        // Images hosted on this instance do not need to be listed in allowedHosts.
+        $serverHost = strtolower(preg_replace('/:\d+$/', '', $_SERVER["HTTP_HOST"] ?? $_SERVER["SERVER_NAME"] ?? ""));
+        $serverName = strtolower($_SERVER["SERVER_NAME"] ?? "");
+        $ownHosts   = array_filter(array_unique([$serverHost, $serverName, "localhost", "127.0.0.1", "::1"]));
+
+        if (in_array($host, $allowed_hosts) || in_array($host, $ownHosts, true)) {
+            // Redirect to a local path: isSafeRedirect() only trusts the current
+            // host, and localhost/127.0.0.1 aliases would otherwise be rejected.
+            if (in_array($host, $ownHosts, true)) {
+                $url = ($url_parsed['path'] ?? '/') . (isset($url_parsed['query']) ? "?" . $url_parsed['query'] : "");
+            }
+
             $this->redirect($url);
         } else {
             $this->redirect('/assets/packages/static/openvk/img/fn_placeholder.jpg');

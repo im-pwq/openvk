@@ -33,6 +33,48 @@
     text-decoration: underline;
 }
 
+/* Аватар автора внутри шапки полной заметки */
+.note_header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.note_header_avatar {
+    flex: 0 0 auto;
+    display: inline-block;
+    line-height: 0;
+}
+
+.note_header_avatar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.note_header_content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Отдельная шапка для превью заметки в списке (/notesN) */
+.note_header_preview {
+    background: #f7f7f7;
+    border-bottom: solid 1px #DAE1E8;
+    border-top: solid 1px #45688E;
+    padding: 4px 6px 5px;
+}
+
+.note_header_preview .note_title {
+    color: #45688E;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 15px;
+    margin: 0;
+    padding: 0 0 1px;
+}
+
 /* Тело заметки: отдельный горизонтальный слайдер для широкого контента (таблиц) */
 #userContent .note_content {
     margin-left: 6px;
