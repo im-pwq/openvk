@@ -804,7 +804,7 @@ const noteViewerTemplate = `
                 <a id="ovk-photo-close">${tr("close")}</a>
             </div>
         </div>
-        <div class="photo_viewer_wrapper photo_viewer_wrapper_scrollable miniplayer-body">
+        <div class="photo_viewer_wrapper">
             <div id="noteViewerContent"><img src="${_loader_link}"></div>
         </div>
         <div class="ovk-post-details miniplayer-body">

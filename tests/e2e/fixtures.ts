@@ -15,4 +15,13 @@ export const test = base.extend({
   },
 });
 
+/** Run SQL against the test DB. The snapshot is restored before each test, so changes are isolated. */
+export function executeSql(sql: string): void {
+  const escaped = sql.replace(/'/g, `'\\''`);
+  execSync(`${mysql} -e '${escaped}'`, {
+    stdio: 'inherit',
+    env: { ...process.env, MYSQL_PWD: dbPass }
+  });
+}
+
 export { expect };
