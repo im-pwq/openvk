@@ -15,12 +15,12 @@ test.describe('Support', () => {
     await page.goto('/kb/notes');
 
     const article = page.locator('.knowledgeBaseArticle');
-    await expect(page.locator('.page_yellowheader')).toContainText('Справка по редактированию заметок');
+    await expect(page.locator('.page_yellowheader')).toContainText('Editing notes');
     await expect(article).toContainText('Markdown');
-    await expect(article).toContainText('Поддерживаемый синтаксис');
+    await expect(article).toContainText('Supported syntax');
     await expect(article).toContainText('Ctrl/Cmd+B');
-    await expect(article).toContainText('Изображения');
-    await expect(article).toContainText('форме редактирования записи');
+    await expect(article).toContainText('Images');
+    await expect(article).toContainText('post edit form');
     await expect(article).not.toContainText('XHTML1.0');
   });
 });

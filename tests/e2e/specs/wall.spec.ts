@@ -27,6 +27,8 @@ test.describe('Wall', () => {
     const noteType = "CONCAT('openvk', CHAR(92), 'Web', CHAR(92), 'Models', CHAR(92), 'Entities', CHAR(92), 'Note')";
     const postType = "CONCAT('openvk', CHAR(92), 'Web', CHAR(92), 'Models', CHAR(92), 'Entities', CHAR(92), 'Post')";
     executeSql(`INSERT INTO attachments (attachable_type, attachable_id, target_type, target_id, \`index\`) VALUES (${noteType}, 1, ${postType}, 1, 0);`);
+    // The seeded post is older than the one-week edit window, so refresh it.
+    executeSql('UPDATE posts SET created = UNIX_TIMESTAMP() WHERE id = 1;');
 
     await page.goto('/wall2');
     const card = page.locator('div[data-att_type="note"][data-att_id="2_1"]');
