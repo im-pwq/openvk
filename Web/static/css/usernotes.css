@@ -154,8 +154,8 @@
     }
 }
 
-/* Вложение-заметка: компактная карточка (иконка, подпись, название) в ленте и в форме редактирования */
-:is(.attachments, .post-vertical) .attachment_note {
+/* Вложение-заметка: компактная карточка в форме редактирования записи */
+.post-vertical .attachment_note {
     display: flex;
     align-items: flex-start;
     gap: 8px;
@@ -173,12 +173,12 @@
     transition: background-color .15s, border-color .15s;
 }
 
-:is(.attachments, .post-vertical) a.attachment_note:hover {
+.post-vertical a.attachment_note:hover {
     border-color: #45688e;
     background: #f3f7fa;
 }
 
-:is(.attachments, .post-vertical) .attachment_note svg {
+.post-vertical .attachment_note svg {
     flex: 0 0 auto;
     width: 12px;
     height: 15px;
@@ -186,7 +186,7 @@
     fill: #45688e;
 }
 
-:is(.attachments, .post-vertical) .attachment_note .attachment_note_content {
+.post-vertical .attachment_note .attachment_note_content {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -195,7 +195,7 @@
     min-width: 0;
 }
 
-:is(.attachments, .post-vertical) .attachment_note .attachment_note_text {
+.post-vertical .attachment_note .attachment_note_text {
     margin-left: 0;
     color: #7d8a99;
     font-size: 10px;
@@ -204,7 +204,7 @@
     text-transform: uppercase;
 }
 
-:is(.attachments, .post-vertical) .attachment_note .attachment_note_name {
+.post-vertical .attachment_note .attachment_note_name {
     color: #45688e;
     font-size: 13px;
     font-weight: 700;
@@ -212,6 +212,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+/* Вложение-заметка в ленте и комментариях: строка как у документа, но без размера */
+.docListViewItem.attachment_note_row .doc_icon.note_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.docListViewItem.attachment_note_row .doc_icon.note_icon svg {
+    width: 14px;
+    height: 17px;
+    fill: #777;
 }
 
 /* Предпросмотр заметки в ovk-note-viewer: скроллит только диммер */

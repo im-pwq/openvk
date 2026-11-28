@@ -2157,9 +2157,6 @@ async function onPostEditButtonClick(e) {
         api_post.attachments.forEach(att => {
             const type = att.type
             let aid = att[type].owner_id + '_' + att[type].id + (att[type].access_key ? "_" + att[type].access_key : "")
-            if (att[type] && att[type].access_key) {
-                aid += "_" + att[type].access_key
-            }
 
             if (type == 'video' || type == 'photo') {
                 let preview = ''
@@ -2862,7 +2859,7 @@ $(document).on('click', '#__notesAttachment', async (e) => {
             form.find('.post-vertical').append(`
                 <div class="vertical-attachment upload-item" draggable="true" data-type='note' data-id="${dataset.attachmentdata}">
                     <div class='vertical-attachment-content' draggable="false">
-                        <div class="attachment_note">
+                        <div class="docMainItem attachment_doc attachment_note">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 10"><polygon points="0 0 0 10 8 10 8 4 4 4 4 0 0 0"/><polygon points="5 0 5 3 8 3 5 0"/></svg>
 
                             <div class='attachment_note_content'>
