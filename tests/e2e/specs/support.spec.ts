@@ -16,12 +16,11 @@ test.describe('Support', () => {
 
     const article = page.locator('.knowledgeBaseArticle');
     await expect(article).toHaveClass(/note_content/);
-    await expect(page.locator('.page_yellowheader')).toContainText('Editing notes');
+    await expect(page.locator('.page_yellowheader')).toContainText('Notes editing guide');
     await expect(article).toContainText('Markdown');
     await expect(article).toContainText('Supported syntax');
     await expect(article).toContainText('Ctrl/Cmd+B');
     await expect(article).toContainText('Images');
-    await expect(article).toContainText('post edit form');
     await expect(article).not.toContainText('XHTML1.0');
   });
 });

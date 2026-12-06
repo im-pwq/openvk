@@ -388,8 +388,7 @@
     height: auto;
 }
 
-.display_flex_row {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
+.attachment_selector #attachment_insert .notesInsert .display_flex_row._content {
+    justify-content: space-between;
+    align-items: center;
 }
