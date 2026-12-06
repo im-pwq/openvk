@@ -2764,21 +2764,88 @@ $(document).on('click', '#__notesAttachment', async (e) => {
         title: tr('select_note'),
         body: `
         <div class='attachment_selector'>
-            <div id='attachment_insert' style='height: 325px;'>
+            <div class="topGrayBlock display_flex_row">
+                <a id="create_note" href="/notes/create"><input class="button" type="button" value="${tr("create_note")}"></a>
+                <div class='attachment_search' style='padding: 6px;'>
+                    <input type="search" maxlength="100" name="q" class="input_with_search_icon" placeholder="${tr("search_by_notes")}">
+                </div>
+            </div>
+            <div id='attachment_insert' style='height: auto;'>
                 <div class="notesInsert"></div>
             </div>
         </div>
         `,
-        buttons: [tr("create_note"), tr('close')],
-        callbacks: [() => {
-            window.location.assign('/notes/create')
-        }, Function.noop]
+        buttons: [tr('close')],
+        callbacks: [() => Function.noop]
     })
 
-    msg.getNode().attr('style', 'width: 340px;')
-    msg.getNode().find('.ovk-diag-body').attr('style', 'height:335px;padding:0px;')
+    msg.getNode().attr('style', 'width: 520px;')
+    msg.getNode().find('.ovk-diag-body').attr('style', 'height:480px;padding:0px;')
 
-    async function __recieveNotes(page) {
+    let notesPages = []
+    let notesTotalCount = 0
+    let notesCurrentPage = 0
+    let notesQuery = ''
+
+    const __getNotesInsert = () => u('#attachment_insert .notesInsert')
+
+    const __noteMatches = (note, query) => {
+        const q = query.trim().toLowerCase()
+        if (!q) {
+            return true
+        }
+        const title = String(note.title ?? '').toLowerCase()
+        const text = String(note.text ?? '').toLowerCase()
+        return title.includes(q) || text.includes(q)
+    }
+
+    const __renderNotes = () => {
+        const insert_place = __getNotesInsert()
+        insert_place.html("")
+
+        const items = notesQuery
+            ? notesPages.flat().filter(note => __noteMatches(note, notesQuery))
+            : notesPages.flat()
+
+        if (items.length < 1) {
+            insert_place.append(tr('no_notes'))
+            return
+        }
+
+        items.forEach(note => {
+            const is_attached = (form.find(`.upload-item[data-type='note'][data-id='${note.owner_id}_${note.id}']`)).length > 0
+            const created = new Date(Number(note.date) * 1000)
+            const createdStr = month_day_string(created) + ', ' + created.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            insert_place.append(`
+                <div class='display_flex_row _content' data-attachmentdata="${note.owner_id}_${note.id}" data-name='${escapeHtml(note.title)}'>
+
+                    <div class="notes_titles" style='width: 80%;'>
+                        <div class="written">
+                            <a href="${note.view_url}">${escapeHtml(note.title)}</a>
+
+                            <small>
+                                <span>${ovk_proc_strtr(escapeHtml(strip_tags(note.text)), 100)}</span>
+                            </small>
+                            <small class="notes_edit_date">${escapeHtml(createdStr)}</small>
+                        </div>
+                    </div>
+                    <div class="attachButton" id='__attach_note'>
+                        <span>${is_attached ? tr("detach") : tr("attach")}</span>
+                    </div>
+                </div>
+            `)
+        })
+
+        const pages_count = Math.ceil(Number(notesTotalCount) / per_page)
+        if (notesCurrentPage < pages_count - 1) {
+            insert_place.append(`
+            <div id="show_more" data-pagesCount="${pages_count}" data-page="${notesCurrentPage + 1}">
+                <span>${tr('show_more')}</span>
+            </div>`)
+        }
+    }
+
+    const __recieveNotes = async (page) => {
         u('#gif_loader').remove()
         u('#attachment_insert').append(`<div id='gif_loader'></div>`)
         const insert_place = u('#attachment_insert .notesInsert')
@@ -2793,39 +2860,18 @@ $(document).on('click', '#__notesAttachment', async (e) => {
         }
 
         u("#gif_loader").remove()
-        const pages_count = Math.ceil(Number(notes.count) / per_page)
+        notesTotalCount = Number(notes.count)
+        notesPages[page] = notes.items || []
+        notesCurrentPage = page
 
-        if (notes.count < 1) {
-            insert_place.append(tr('no_notes'))
-        }
-
-        notes.items.forEach(note => {
-            is_attached = (form.find(`.upload-item[data-type='note'][data-id='${note.owner_id}_${note.id}']`)).length > 0
-            insert_place.append(`
-                <div class='display_flex_row _content' data-attachmentdata="${note.owner_id}_${note.id}" data-name='${escapeHtml(note.title)}'>
-                    <div class="notes_titles" style='width: 73%;'>
-                        <div class="written">
-                            <a href="${note.view_url}">${escapeHtml(note.title)}</a>
-
-                            <small>
-                                <span>${ovk_proc_strtr(escapeHtml(strip_tags(note.text)), 100)}</span>
-                            </small>
-                        </div>
-                    </div>
-                    <div class="attachAudio" id='__attach_note'>
-                        <span>${is_attached ? tr("detach") : tr("attach")}</span>
-                    </div>
-                </div>
-            `)
-        })
-
-        if (page < pages_count - 1) {
-            insert_place.append(`
-            <div id="show_more" data-pagesCount="${pages_count}" data-page="${page + 1}">
-                <span>${tr('show_more')}</span>
-            </div>`)
-        }
+        await __renderNotes()
     }
+
+    // search by notes
+    u('.ovk-diag-body .attachment_selector').on('input', '.attachment_search input', async (e) => {
+        notesQuery = ovk_proc_strtr(e.target.value, 100)
+        await __renderNotes()
+    })
 
     // next page
     u(".ovk-diag-body .attachment_selector").on("click", "#show_more", async (ev) => {
@@ -2833,6 +2879,19 @@ $(document).on('click', '#__notesAttachment', async (e) => {
         target.addClass('lagged')
         await __recieveNotes(Number(target.nodes[0].dataset.page))
         target.remove()
+    })
+
+    // click on note itself opens it in the note viewer
+    u(".ovk-diag-body .attachment_selector").on('click', '.display_flex_row._content', async (e) => {
+        const row = e.target.closest('.display_flex_row._content')
+        if (!row) {
+            return
+        }
+        if (e.target.closest('#__attach_note')) {
+            return
+        }
+        e.preventDefault()
+        await showNotePreview(`${row.dataset.attachmentdata}`)
     })
 
     // add note
@@ -2876,7 +2935,21 @@ $(document).on('click', '#__notesAttachment', async (e) => {
         }
     })
 
-    __recieveNotes(0)
+    await __recieveNotes(0)
+})
+
+$(document).on('click', '.note_content_preview', async (e) => {
+    const content = e.target.closest('.note_content_preview');
+    if (!content) {
+        return;
+    }
+
+    const noteLink = content.closest('article')?.querySelector('a[href^="/note"]');
+    const href = noteLink?.getAttribute('href');
+
+    if (href) {
+        window.location.assign(href);
+    }
 })
 
 function showFastVideoUpload(node, event) {

@@ -642,7 +642,7 @@
 "note" = "Заметка";
 "name_note" = "Название";
 "text_note" = "Содержание";
-"create_note" = "Добавить запись";
+"create_note" = "Добавить заметку";
 "edit_note" = "Редактировать заметку";
 "actions" = "Действия";
 "notes_start_screen" = "С помощью заметок Вы можете делиться событиями из жизни с друзьями, а так же быть в курсе того, что происходит у них.";
@@ -3085,6 +3085,7 @@
 "my_documents_objectively" = "Мои Документы";
 "documents_of_group" = "Документы группы";
 "search_by_documents" = "Поиск по документам...";
+"search_by_notes" = "Поиск по заметкам...";
 "documents" = "Документы";
 "document_uploading_in_general" = "Загрузка документа";
 "document_editing_in_general" = "Редактирование документа";

@@ -2926,6 +2926,7 @@
 "my_documents_objectively" = "My Documents";
 "documents_of_group" = "Group's documents";
 "search_by_documents" = "Search for documents..";
+"search_by_notes" = "Search for notes..";
 "documents" = "Documents";
 "document_uploading_in_general" = "Upload document";
 "document_editing_in_general" = "Edit document";

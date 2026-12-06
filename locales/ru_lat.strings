@@ -415,7 +415,7 @@
 "note" = "Zametka";
 "name_note" = "Nazvanie";
 "text_note" = "Soderžanie";
-"create_note" = "Dobavití zapisí";
+"create_note" = "Dobavití zametku";
 "edit_note" = "Redaktirovatí zametku";
 "actions" = "Dejstvija";
 "notes_start_screen" = "S pomosčíju zametok Vy možete delitísja sobytijami iz žizni s druzíjami, a tak že bytí v kurse togo, čto proishodit u nih.";

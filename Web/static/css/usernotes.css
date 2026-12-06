@@ -339,3 +339,57 @@
         padding: 8px 0 10px;
     }
 }
+
+/* note insert */
+
+.attachment_selector #attachment_insert .notesInsert .display_flex_row._content:first-child {
+    border-bottom: 1px solid #EDEDED;
+    padding-top: 0px;
+}
+
+.attachment_selector #attachment_insert .notesInsert .display_flex_row._content {
+    border-bottom: 1px solid #EDEDED;
+    padding-top: 6px;
+}
+
+.attachment_selector #attachment_insert .notesInsert .display_flex_row._content:last-child {
+    border-bottom: none;
+}
+
+.notesInsert .notes_titles .written:hover{
+    background-color: #f7f7f7;
+}
+
+.notesInsert .written {
+    background: url('/assets/packages/static/openvk/img/note.gif') no-repeat 0 1px;
+    padding: 0 6px 6px 22px;
+}
+.notesInsert .notes_titles .written a {
+    color: #000000;
+    font-weight: bold;
+    font-size: 11px;
+}
+.notesInsert .notes_titles small span {
+    color: #595959;
+    font-weight: normal;
+    display: block;
+    font-size: 11px;
+}
+
+.notesInsert .notes_edit_date {
+    color: #595959;
+    font-weight: normal;
+    display: block;
+    font-size: 11px;
+}
+
+.notesInsert .attachButton {
+    width: 20%;
+    height: auto;
+}
+
+.display_flex_row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
