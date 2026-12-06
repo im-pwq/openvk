@@ -15,6 +15,7 @@ test.describe('Support', () => {
     await page.goto('/kb/notes');
 
     const article = page.locator('.knowledgeBaseArticle');
+    await expect(article).toHaveClass(/note_content/);
     await expect(page.locator('.page_yellowheader')).toContainText('Editing notes');
     await expect(article).toContainText('Markdown');
     await expect(article).toContainText('Supported syntax');

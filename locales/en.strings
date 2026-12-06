@@ -711,8 +711,8 @@
 "notes_editor_lines" = "lines";
 "notes_editor_reading_min" = "min read";
 "notes_editor_draft_found" = "Unsaved draft found. Restore it?";
-"notes_editor_restore" = "Restore";
-"notes_editor_discard" = "Discard";
+"notes_editor_draft_restore" = "Restore";
+"notes_editor_draft_discard" = "Discard";
 "notes_editor_preview_error" = "Preview unavailable";
 "notes_editor_ph_text" = "text";
 "notes_editor_ph_url" = "https://example.com";

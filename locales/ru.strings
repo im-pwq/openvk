@@ -696,8 +696,8 @@
 "notes_editor_lines" = "строк";
 "notes_editor_reading_min" = "мин чтения";
 "notes_editor_draft_found" = "Найден несохранённый черновик. Восстановить?";
-"notes_editor_restore" = "Восстановить";
-"notes_editor_discard" = "Отбросить";
+"notes_editor_draft_restore" = "Восстановить";
+"notes_editor_draft_discard" = "Отбросить";
 "notes_editor_preview_error" = "Не удалось показать предпросмотр";
 "notes_editor_ph_text" = "текст";
 "notes_editor_ph_url" = "https://example.com";

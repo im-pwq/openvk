@@ -103,7 +103,7 @@
 
 /* Markdown-элементы: code/pre */
 #userContent pre {
-    background-color: #f6f8fa;
+    background-color: #f7f7f7;
     padding: 8px;
     overflow-x: auto;
 }
@@ -111,12 +111,12 @@
 /* Таблицы: рамки */
 #userContent table {
     border-collapse: collapse;
-    border: 1px solid #666;
+    border: 1px solid #ccc;
 }
 
 #userContent th,
 #userContent td {
-    border: 1px solid #666;
+    border: 1px solid #ccc;
     padding: 4px 8px;
     display: table-cell;
 }

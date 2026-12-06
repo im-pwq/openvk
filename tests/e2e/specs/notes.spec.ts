@@ -179,6 +179,9 @@ test.describe('Notes', () => {
 
     await page.reload();
     await expect(page.locator('[data-notes-draft]')).toBeVisible();
+    await expect(page.locator('[data-notes-draft-message]')).toHaveText('Unsaved draft found. Restore it?');
+    await expect(page.locator('[data-notes-draft-restore]')).toHaveText('Restore');
+    await expect(page.locator('[data-notes-draft-discard]')).toHaveText('Discard');
     await page.locator('[data-notes-draft-restore]').click();
 
     await expect(page.locator('textarea[name="md"]')).toHaveValue('draft body');

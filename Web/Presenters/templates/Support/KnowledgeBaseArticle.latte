@@ -7,7 +7,9 @@
 {/block}
 
 {block content}
-	<div class="knowledgeBaseArticle">
-		{$content|noescape}
-	</div>
+    <article id="userContent">
+        <div class="knowledgeBaseArticle note_content">
+            {$content|noescape}
+        </div>
+    </article>
 {/block}
