@@ -57,6 +57,7 @@ data:
       
       preferences:
           defaultLanguage: "ru"
+          isXmas: null # null = enable in December and early January
           femaleGenderPriority: true
           nginxCacheTime: null
           uploads:

@@ -51,6 +51,7 @@ openvk:
 
     preferences:
         defaultLanguage: "ru"
+        isXmas: false # keep screenshots stable regardless of the season
         femaleGenderPriority: true
         nginxCacheTime: null
         uploads:

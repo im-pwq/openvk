@@ -54,6 +54,7 @@ openvk:
 
     preferences:
         defaultLanguage: "ru"
+        isXmas: null # null = enable in December and early January
         femaleGenderPriority: true
         nginxCacheTime: 120
         uploads:

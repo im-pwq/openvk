@@ -260,7 +260,9 @@ abstract class OpenVKPresenter extends SimplePresenter
             $this->template = new \Chandler\MVC\TemplateScope();
         }
 
-        $this->template->isXmas = intval(date('d')) >= 1 && date('m') == 12 || intval(date('d')) <= 15 && date('m') == 1 ? true : false;
+        $xmasOverride = OPENVK_ROOT_CONF["openvk"]["preferences"]["isXmas"] ?? null;
+        $isXmasByDate = intval(date('d')) >= 1 && date('m') == 12 || intval(date('d')) <= 15 && date('m') == 1;
+        $this->template->isXmas = $xmasOverride === null ? $isXmasByDate : (bool) $xmasOverride;
         // $this->template->isXmas = true;
         $this->template->isTimezoned = Session::i()->get("_timezoneOffset");
 
