@@ -166,6 +166,90 @@
     background: #fdf3c9;
 }
 
+/* Пикер изображений из альбомов */
+
+.ovk-diag-cont:has(.notes-editor-photo-picker) {
+    width: 640px;
+    max-width: 95vw;
+}
+
+.notes-editor-photo-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.notes-editor-photo-picker-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d5dde5;
+}
+
+.notes-editor-photo-picker-album {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #555;
+    font: 12px/1.4 Arial, sans-serif;
+}
+
+.notes-editor-photo-picker-album select {
+    max-width: 240px;
+    padding: 2px 4px;
+    font: 12px/1.4 Arial, sans-serif;
+}
+
+.notes-editor-photo-picker-controls [data-notes-photo-by-url] {
+    margin-left: auto;
+}
+
+.notes-editor-photo-picker-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 4px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.notes-editor-photo {
+    display: block;
+    width: 96px;
+    height: 96px;
+    padding: 0;
+    border: 1px solid #c3cfdb;
+    background: #f5f7f9;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.notes-editor-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.notes-editor-photo:hover,
+.notes-editor-photo:focus-visible {
+    border-color: #555;
+    outline: none;
+}
+
+.notes-editor-photo-picker-status {
+    min-height: 20px;
+    color: #777;
+    font: 11px/1.4 Arial, sans-serif;
+}
+
+.notes-editor-photo-picker-status .button {
+    font: 11px/1.4 Arial, sans-serif;
+}
+
 /* Режимы отображения */
 
 .notes-editor[data-view="write"] .notes-editor-preview {
@@ -196,5 +280,19 @@
     .notes-editor-group {
         flex: 0 0 auto;
         flex-wrap: nowrap;
+    }
+
+    .notes-editor-photo-picker-grid {
+        max-height: 50vh;
+    }
+
+    .notes-editor-photo {
+        width: calc(33.333% - 4px);
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .notes-editor-photo-picker-controls [data-notes-photo-by-url] {
+        margin-left: 0;
     }
 }

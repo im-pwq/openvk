@@ -681,6 +681,10 @@
 "notes_editor_code" = "Код в строке";
 "notes_editor_link" = "Ссылка";
 "notes_editor_image" = "Изображение";
+"notes_editor_image_picker" = "Выбрать из альбомов";
+"notes_editor_image_by_url" = "Вставить по ссылке";
+"notes_editor_image_empty" = "В этом альбоме пока нет фотографий";
+"notes_editor_image_error" = "Не удалось загрузить фотографии";
 "notes_editor_table" = "Таблица";
 "notes_editor_code_block" = "Блок кода";
 "notes_editor_hr" = "Горизонтальная линия";
@@ -688,7 +692,6 @@
 "notes_editor_quote" = "Цитата";
 "notes_editor_bullet_list" = "Маркированный список";
 "notes_editor_numbered_list" = "Нумерованный список";
-"notes_editor_task_list" = "Список задач";
 "notes_editor_write" = "Источник";
 "notes_editor_preview_mode" = "Предпросмотр";
 "notes_editor_words" = "слов";

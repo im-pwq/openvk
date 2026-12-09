@@ -87,6 +87,50 @@ test.describe('Notes', () => {
     await expect(page.locator('#noteFactory a.button')).toHaveCount(0);
   });
 
+  test('inserts a photo from albums via the toolbar picker', async ({ page }) => {
+    await page.goto('/notes/create');
+    const md = page.locator('textarea[name="md"]');
+    await md.fill('intro\n');
+    await md.evaluate((el: HTMLTextAreaElement) => {
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+    });
+
+    await page.locator('[data-notes-action="image"]').click();
+
+    const dialog = page.locator('.ovk-msg-all:has(.notes-editor-photo-picker)');
+    await expect(dialog).toBeVisible();
+
+    // «Все фото» плюс альбом Алисы из сид-данных.
+    await expect(dialog.locator('[data-notes-photo-album] option')).toHaveCount(2);
+    const photo = dialog.locator('.notes-editor-photo').first();
+    await expect(photo).toBeVisible();
+    await photo.click();
+
+    await expect(dialog).toBeHidden();
+    // Ключ доступа в markdown не вставляем: он персональный и может дать доступ к закрытым фото.
+    await expect(md).toHaveValue(/^intro\n!\[[^\]]*\]\(https?:\/\/[^)]+\)$/);
+    await expect(md).not.toHaveValue(/[?&]key=/);
+  });
+
+  test('keeps manual image insertion by URL inside the picker', async ({ page }) => {
+    await page.goto('/notes/create');
+    const md = page.locator('textarea[name="md"]');
+    await md.fill('');
+    await md.evaluate((el: HTMLTextAreaElement) => {
+      el.focus();
+      el.setSelectionRange(0, 0);
+    });
+
+    await page.locator('[data-notes-action="image"]').click();
+    const dialog = page.locator('.ovk-msg-all:has(.notes-editor-photo-picker)');
+    await expect(dialog).toBeVisible();
+    await dialog.locator('[data-notes-photo-by-url]').click();
+
+    await expect(dialog).toBeHidden();
+    await expect(md).toHaveValue('![text](https://example.com)');
+  });
+
   test('wraps the selection with markdown via toolbar and shortcut', async ({ page }) => {
     await page.goto('/notes/create');
     const md = page.locator('textarea[name="md"]');
@@ -216,7 +260,7 @@ test.describe('Notes', () => {
 
     // Все кнопки остаются в одной строке, а не в несколько рядов.
     const first = await page.locator('[data-notes-view-toggle]').boundingBox();
-    const last = await page.locator('[data-notes-action="task"]').boundingBox();
+    const last = await page.locator('[data-notes-action="ol"]').boundingBox();
     expect(Math.abs(first!.y - last!.y)).toBeLessThan(5);
   });
 

@@ -696,6 +696,10 @@
 "notes_editor_code" = "Inline code";
 "notes_editor_link" = "Link";
 "notes_editor_image" = "Image";
+"notes_editor_image_picker" = "Choose from albums";
+"notes_editor_image_by_url" = "Insert by URL";
+"notes_editor_image_empty" = "No photos in this album yet";
+"notes_editor_image_error" = "Could not load photos";
 "notes_editor_table" = "Table";
 "notes_editor_code_block" = "Code block";
 "notes_editor_hr" = "Horizontal rule";
@@ -703,7 +707,6 @@
 "notes_editor_quote" = "Quote";
 "notes_editor_bullet_list" = "Bullet list";
 "notes_editor_numbered_list" = "Numbered list";
-"notes_editor_task_list" = "Task list";
 "notes_editor_write" = "Source";
 "notes_editor_preview_mode" = "Preview";
 "notes_editor_words" = "words";

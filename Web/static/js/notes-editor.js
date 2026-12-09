@@ -122,18 +122,12 @@
             snippet(editor, '[' + text + '](' + url + ')', urlStart, urlStart + url.length);
         },
 
-        image: function (editor) {
-            var alt = label(editor, 'ph-text', 'text');
-            var url = label(editor, 'ph-url', 'https://');
-            var urlStart = alt.length + 5; // '![' + alt + ']('
-            snippet(editor, '![' + alt + '](' + url + ')', urlStart, urlStart + url.length);
-        },
+        image: function (editor) { openImagePicker(editor); },
 
         h2: function (editor) { prefixLines(editor, '## ', '^#{1,6}\\s'); },
         quote: function (editor) { prefixLines(editor, '> ', '^>\\s?'); },
         ul: function (editor) { prefixLines(editor, '- ', '^[-*+]\\s'); },
         ol: function (editor) { prefixLines(editor, '1. ', '^\\d+\\.\\s'); },
-        task: function (editor) { prefixLines(editor, '- [ ] ', '^-\\s\\[[ xX]\\]\\s'); },
 
         codeblock: function (editor) {
             var input = editor.input;
@@ -154,6 +148,262 @@
             insertText(input, caret, caret, (before.trim() ? '\n' : '') + '---\n');
         }
     };
+
+    /* --- Пикер изображений из альбомов ---------------------------------- */
+
+    var PHOTO_PAGE_SIZE = 24;
+
+    // Строки пикера берём из общей локали; редактор должен работать и без неё.
+    function phrase(key, fallback) {
+        var value = typeof window.tr === 'function' ? window.tr(key) : null;
+        return typeof value === 'string' && value.charAt(0) !== '@' ? value : fallback;
+    }
+
+    function bestPhotoUrl(photo) {
+        return photo.photo_807 || photo.photo_604 || photo.photo_130 || photo.url || '';
+    }
+
+    function photoThumbUrl(photo) {
+        return photo.photo_130 || photo.photo_75 || bestPhotoUrl(photo);
+    }
+
+    /* раньше тут был вариант вставки без ключа и с ключем (для закрытых альбомов)
+     * но потом я понял что хуйня и убрал вариант с ключем
+     * название функции лень было менять, оставил как есть*/
+
+    function withoutAccessKey(url) {
+        try {
+            var parsed = new URL(url, window.location.href);
+            if (!parsed.searchParams.has('key')) {
+                return url;
+            }
+            parsed.searchParams.delete('key');
+            return parsed.toString();
+        } catch (e) {
+            return url
+                .replace(/([?&])key=[^&]*(&|$)/, function (match, prefix, suffix) {
+                    return suffix ? prefix : '';
+                })
+                .replace(/[?&]$/, '');
+        }
+    }
+
+    function markdownAlt(value) {
+        return String(value || '')
+            .replace(/[\r\n]+/g, ' ')
+            .replace(/[\[\]\\]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 100);
+    }
+
+    function insertImageMarkdown(editor, url, alt) {
+        if (!url) {
+            return;
+        }
+        var input = editor.input;
+        var selected = input.value.slice(input.selectionStart, input.selectionEnd);
+        var text = markdownAlt(alt) || markdownAlt(selected) || phrase('photo', 'Photo');
+        snippet(editor, '![' + text + '](' + url + ')');
+    }
+
+    // Ручная вставка по URL осталась запасным вариантом в пикере.
+    function insertImageByUrl(editor) {
+        var alt = label(editor, 'ph-text', 'text');
+        var url = label(editor, 'ph-url', 'https://');
+        var urlStart = alt.length + 5; // '![' + alt + ']('
+        snippet(editor, '![' + alt + '](' + url + ')', urlStart, urlStart + url.length);
+    }
+
+    // messagebox.js объявляет CMessageBox как class: такое объявление живёт
+    // в глобальной лексической области, но не становится свойством window.
+    function messageBoxCtor() {
+        if (typeof window.CMessageBox === 'function') {
+            return window.CMessageBox;
+        }
+        if (typeof CMessageBox === 'function') {
+            return CMessageBox;
+        }
+        return null;
+    }
+
+    function openImagePicker(editor) {
+        var MessageBox = messageBoxCtor();
+        if (!MessageBox || typeof window.OVKAPI !== 'object') {
+            insertImageByUrl(editor);
+            return;
+        }
+
+        var ownerId = parseInt(editor.root.getAttribute('data-notes-user') || '0', 10) ||
+            (window.openvk && window.openvk.current_id ? window.openvk.current_id : 0);
+
+        var state = {
+            album: '0',
+            offset: 0,
+            total: 0,
+            generation: 0
+        };
+
+        var msg = new MessageBox({
+            title: phrase('select_photo', 'Select photo'),
+            body: '<div class="notes-editor-photo-picker">' +
+                '<div class="notes-editor-photo-picker-controls">' +
+                '<label class="notes-editor-photo-picker-album"><span></span><select data-notes-photo-album></select></label>' +
+                '<button type="button" class="button" data-notes-photo-by-url></button>' +
+                '</div>' +
+                '<div class="notes-editor-photo-picker-grid" data-notes-photo-grid></div>' +
+                '<div class="notes-editor-photo-picker-status" data-notes-photo-status aria-live="polite"></div>' +
+                '</div>',
+            buttons: [phrase('close', 'Close')],
+            callbacks: [function () {}]
+        });
+
+        if (!msg || !msg.getNode().nodes[0]) {
+            return;
+        }
+
+        var node = msg.getNode().nodes[0];
+        var albumLabel = node.querySelector('.notes-editor-photo-picker-album span');
+        var select = node.querySelector('[data-notes-photo-album]');
+        var grid = node.querySelector('[data-notes-photo-grid]');
+        var status = node.querySelector('[data-notes-photo-status]');
+        var byUrl = node.querySelector('[data-notes-photo-by-url]');
+
+        albumLabel.textContent = phrase('album', 'Album');
+        byUrl.textContent = phrase('notes_editor_image_by_url', 'Insert by URL');
+
+        var allOption = document.createElement('option');
+        allOption.value = '0';
+        allOption.textContent = phrase('all_photos', 'All photos');
+        select.appendChild(allOption);
+        select.value = '0';
+
+        byUrl.addEventListener('click', function () {
+            msg.close();
+            insertImageByUrl(editor);
+        });
+
+        function renderPhotos(items) {
+            items.forEach(function (photo) {
+                var url = bestPhotoUrl(photo);
+                var thumb = photoThumbUrl(photo);
+                if (!url || !thumb) {
+                    return;
+                }
+
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'notes-editor-photo';
+                button.title = markdownAlt(photo.text) || phrase('photo', 'Photo');
+
+                var image = document.createElement('img');
+                image.src = thumb;
+                image.alt = '';
+                image.loading = 'lazy';
+                button.appendChild(image);
+
+                button.addEventListener('click', function () {
+                    msg.close();
+                    insertImageMarkdown(editor, withoutAccessKey(url), photo.text);
+                });
+
+                grid.appendChild(button);
+            });
+        }
+
+        function showMore() {
+            status.textContent = '';
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'notes-editor-photo-more button';
+            button.textContent = phrase('show_more', 'Show more');
+            button.addEventListener('click', function () {
+                button.disabled = true;
+                load(state.album, true);
+            });
+            status.appendChild(button);
+        }
+
+        function load(album, append) {
+            var generation = ++state.generation;
+            if (!append) {
+                state.offset = 0;
+                state.total = 0;
+                grid.textContent = '';
+                status.textContent = phrase('loading', 'Loading…');
+            } else {
+                status.textContent = '';
+            }
+
+            var params = {
+                owner_id: ownerId,
+                offset: state.offset,
+                count: PHOTO_PAGE_SIZE,
+                photo_sizes: 1
+            };
+            var method = 'photos.getAll';
+            if (album !== '0') {
+                method = 'photos.get';
+                params.album_id = album;
+            }
+
+            window.OVKAPI.call(method, params).then(function (result) {
+                if (generation !== state.generation) {
+                    return;
+                }
+                var items = (result && result.items) || [];
+                state.total = result && typeof result.count === 'number'
+                    ? result.count
+                    : state.offset + items.length;
+                state.offset += items.length;
+
+                renderPhotos(items);
+                if (!items.length) {
+                    status.textContent = phrase('notes_editor_image_empty', 'No photos in this album yet');
+                } else if (state.offset < state.total) {
+                    showMore();
+                } else {
+                    status.textContent = '';
+                }
+            }).catch(function () {
+                if (generation !== state.generation) {
+                    return;
+                }
+                status.textContent = phrase('notes_editor_image_error', 'Could not load photos');
+            });
+        }
+
+        function loadAlbums() {
+            if (!ownerId) {
+                return;
+            }
+            window.OVKAPI.call('photos.getAlbums', {
+                owner_id: ownerId,
+                count: 100
+            }).then(function (result) {
+                var albums = (result && result.items) || [];
+                albums.forEach(function (album) {
+                    if (!album || !album.id) {
+                        return;
+                    }
+                    var option = document.createElement('option');
+                    option.value = String(album.id);
+                    option.textContent = album.title || ('#' + album.id);
+                    select.appendChild(option);
+                });
+            }).catch(function () {
+                // Список альбомов не критичен: «Все фото» уже работает.
+            });
+        }
+
+        select.addEventListener('change', function () {
+            state.album = select.value || '0';
+            load(state.album, false);
+        });
+
+        load('0', false);
+        loadAlbums();
+    }
 
     /* --- Продолжение списков, отступы, движение строк ------------------ */
 
@@ -391,6 +641,9 @@
     }
 
     /* --- Превью по запросу --------------------------------------------- */
+
+    /* я хотел сделать что то типа wysiwyg но мой агент решил что он умнее и сделал так.
+     * теперь мне лень это переделывать.*/
 
     function schedule(editor, name, delay, fn) {
         if (editor.timers[name]) {
